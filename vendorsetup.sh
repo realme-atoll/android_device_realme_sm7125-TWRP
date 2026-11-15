@@ -15,3 +15,7 @@
 #
 
 # Lunch targets are registered via COMMON_LUNCH_CHOICES in AndroidProducts.mk
+
+# OZIP Decryption configuration
+export TW_SUPPORT_OZIP_DECRYPTION=true
+export TW_OZIP_DECRYPT_KEY="1c4c1ea3a12531ae491b21bb31613c11"
