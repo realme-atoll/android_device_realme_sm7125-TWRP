@@ -25,22 +25,37 @@
 /aop             emmc    /dev/block/bootdevice/by-name/aop            flags=backup=1;subpartitionof=/abl
 /apdp            emmc    /dev/block/bootdevice/by-name/apdp           flags=backup=1;subpartitionof=/abl
 /bluetooth       emmc    /dev/block/bootdevice/by-name/bluetooth      flags=backup=1;subpartitionof=/abl
+/cateloader      emmc    /dev/block/bootdevice/by-name/cateloader     flags=backup=1;subpartitionof=/abl
+/catecontentfv   emmc    /dev/block/bootdevice/by-name/catecontentfv  flags=backup=1;subpartitionof=/abl
+/catefv          emmc    /dev/block/bootdevice/by-name/catefv         flags=backup=1;subpartitionof=/abl
 /cmnlib          emmc    /dev/block/bootdevice/by-name/cmnlib         flags=backup=1;subpartitionof=/abl
 /cmnlib64        emmc    /dev/block/bootdevice/by-name/cmnlib64       flags=backup=1;subpartitionof=/abl
 /ddr             emmc    /dev/block/bootdevice/by-name/ddr            flags=backup=1;subpartitionof=/abl
 /devcfg          emmc    /dev/block/bootdevice/by-name/devcfg         flags=backup=1;subpartitionof=/abl
+/dip             emmc    /dev/block/bootdevice/by-name/dip            flags=backup=1;subpartitionof=/abl
 /DRIVER          emmc    /dev/block/bootdevice/by-name/DRIVER         flags=backup=1;subpartitionof=/abl
 /dsp             emmc    /dev/block/bootdevice/by-name/dsp            flags=backup=1;subpartitionof=/abl
+/featenabler     emmc    /dev/block/bootdevice/by-name/featenabler    flags=backup=1;subpartitionof=/abl
 /hyp             emmc    /dev/block/bootdevice/by-name/hyp            flags=backup=1;subpartitionof=/abl
+/imagefv         emmc    /dev/block/bootdevice/by-name/imagefv        flags=backup=1;subpartitionof=/abl
 /keymaster       emmc    /dev/block/bootdevice/by-name/keymaster      flags=backup=1;subpartitionof=/abl
+/limits          emmc    /dev/block/bootdevice/by-name/limits         flags=backup=1;subpartitionof=/abl
+/mdtp            emmc    /dev/block/bootdevice/by-name/mdtp           flags=backup=1;subpartitionof=/abl
+/mdtpsecapp      emmc    /dev/block/bootdevice/by-name/mdtpsecapp     flags=backup=1;subpartitionof=/abl
 /modem           emmc    /dev/block/bootdevice/by-name/modem          flags=backup=1;subpartitionof=/abl
 /msadp           emmc    /dev/block/bootdevice/by-name/msadp          flags=backup=1;subpartitionof=/abl
+/multiimgoem     emmc    /dev/block/bootdevice/by-name/multiimgoem    flags=backup=1;subpartitionof=/abl
+/multiimgqti     emmc    /dev/block/bootdevice/by-name/multiimgqti    flags=backup=1;subpartitionof=/abl
 /oppo_sec        emmc    /dev/block/bootdevice/by-name/oppo_sec       flags=backup=1;subpartitionof=/abl
+/oppodycnvbk     emmc    /dev/block/bootdevice/by-name/oppodycnvbk    flags=backup=1;subpartitionof=/abl
 /oppostanvbk     emmc    /dev/block/bootdevice/by-name/oppostanvbk    flags=backup=1;subpartitionof=/abl
 /qupfw           emmc    /dev/block/bootdevice/by-name/qupfw          flags=backup=1;subpartitionof=/abl
 /splash          emmc    /dev/block/bootdevice/by-name/splash         flags=backup=1;subpartitionof=/abl
+/spunvm          emmc    /dev/block/bootdevice/by-name/spunvm         flags=backup=1;subpartitionof=/abl
 /storsec         emmc    /dev/block/bootdevice/by-name/storsec        flags=backup=1;subpartitionof=/abl
+/toolsfv         emmc    /dev/block/bootdevice/by-name/toolsfv        flags=backup=1;subpartitionof=/abl
 /tz              emmc    /dev/block/bootdevice/by-name/tz             flags=backup=1;subpartitionof=/abl
+/uefisecapp      emmc    /dev/block/bootdevice/by-name/uefisecapp     flags=backup=1;subpartitionof=/abl
 /vbmeta_system   emmc    /dev/block/bootdevice/by-name/vbmeta_system  flags=backup=1;subpartitionof=/abl
 /vbmeta_vendor   emmc    /dev/block/bootdevice/by-name/vbmeta_vendor  flags=backup=1;subpartitionof=/abl
 /xbl             emmc    /dev/block/bootdevice/by-name/xbl            flags=backup=1;subpartitionof=/abl
@@ -53,9 +68,18 @@
 /efsg            emmc    /dev/block/bootdevice/by-name/fsg            flags=backup=1;subpartitionof=/efs1
 
 # Device Security & State
+# /metadata holds the wrapped key directory for /data (metadata encryption).
+# Back it up raw as an image so Data and Metadata can be restored together.
+# Keep the ext4 mount entry out of backups to avoid a duplicate tar backup.
 /metadata        ext4    /dev/block/bootdevice/by-name/metadata       flags=display="Metadata";storagename="Metadata";backup=0
+/metadata_image  emmc    /dev/block/bootdevice/by-name/metadata       flags=display="Metadata";storagename="Metadata";flashimg;backup=1
 /persist         ext4    /dev/block/bootdevice/by-name/persist        flags=display="Persist";storagename="Persist"
 /persist_image   emmc    /dev/block/bootdevice/by-name/persist        flags=display="Persist";storagename="Persist";flashimg;backup=1
+# Realme/OPPO factory reserve partitions (opporeserve2 is mounted at
+# /mnt/vendor/opporeserve; opporeserve1 holds factory calibration data).
+/opporeserve2_image emmc /dev/block/bootdevice/by-name/opporeserve2 flags=display="OppoReserve";storagename="OppoReserve";flashimg;backup=1
+/opporeserve1_image emmc /dev/block/bootdevice/by-name/opporeserve1 flags=backup=1;subpartitionof=/opporeserve2_image
+# opporeserve3 is intentionally excluded: it only holds shutdown/crash logs.
 
 # Userdata & Internal Storage
 /data            f2fs    /dev/block/bootdevice/by-name/userdata       flags=display="Data";storagename="Data";backup=1;wipeingui;wipeduringfactoryreset;canbewiped;fileencryption=ice:wrappedkey;keydirectory=/metadata/vold/metadata_encryption;quota;fsflags="noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt"
