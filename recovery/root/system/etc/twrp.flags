@@ -4,8 +4,8 @@
 
 # mount_point    fstype  device                                       flags
 
-# Dynamic Partitions
-/system_image    emmc    /dev/block/mapper/system                     flags=display="System Image";storagename="System Image";flashimg;backup=1
+# Dynamic Partitions (backed up via Super; keep flashimg for manual flashing)
+/system_image    emmc    /dev/block/mapper/system                     flags=display="System Image";storagename="System Image";flashimg;backup=0
 
 # Cache & Recovery Settings
 /cache           ext4    /dev/block/by-name/cache                     flags=display="Cache";storagename="Cache"
