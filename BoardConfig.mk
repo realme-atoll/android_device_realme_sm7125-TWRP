@@ -28,6 +28,10 @@ BOARD_ROOT_EXTRA_FOLDERS += cache
 # Tools and binaries
 TW_INCLUDE_LIBRESETPROP := true
 
+# Dynamic partition tools (needed for recovery-flashable Linux/UT zips that resize super)
+TW_INCLUDE_LPTOOLS := true
+TW_INCLUDE_LPDUMP := true
+
 # Use the legacy battery service required by this device.
 TW_USE_LEGACY_BATTERY_SERVICES := true
 
