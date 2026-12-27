@@ -161,6 +161,8 @@ TW_HAS_EDL_MODE := true
 TW_INCLUDE_FASTBOOTD := true
 TW_INCLUDE_RESETPROP := true
 TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_LPTOOLS := true
+TW_INCLUDE_LPDUMP := true
 TW_MTP_DEVICE := "/dev/mtp_usb"
 
 # Recovery logging and languages

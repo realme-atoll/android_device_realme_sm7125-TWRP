@@ -56,15 +56,7 @@ on boot
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 20000
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq 1267200
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq 1555200
-    start runatboot
     setprop sys.usb.config adb
-
-service runatboot /system/bin/runatboot.sh
-    user root
-    group root
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0
 
 service gui-props /system/bin/gui-props.sh
     user root
